@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess Game</title>
+    
+    <style>
+
+        #timer{
+
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 800;
+        }
+
+        body{
+
+            background-color: deeppink;
+        }
+
+        .box{
+
+           border: 5px solid black;
+           border-radius: 15%;
+           background-color: darkblue;
+           text-align: center;
+           width: 100px;
+           height: 140px;
+           display: flex;
+           justify-content: center;
+           align-items: center;
+           font-weight: 700;
+           font-size: 2rem;
+
+        }
+
+        .boxes{
+
+            display: grid;
+            grid-template-columns: repeat(5 , 1fr); 
+            gap: 30px;
+            margin-left: 10% ;
+            
+        }
+
+        /* #timer{
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        } */
+
+    </style>
+</head>
+
+<body>
+    
+    <!-- <div id="card" class="box"></div> -->
+
+    <h1 id="choosen-card" style="text-align: center; margin-bottom: 3rem; margin-top: 2rem;">Guess the card with the right number</h1>
+
+    <div class="boxes">
+
+ 
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+            <div class="box"></div>
+
+            <div id="timer"></div>
+            
+
+            
+ 
+
+    </div>
+
+
+
+    <!-- Javasript Code -->
+
+
+
+    <script>
+        const cards = document.getElementsByClassName('box') ;
+
+        function getRndInteger(min, max) {
+                return Math.floor(Math.random() * (max - min + 1) ) + min;
+        } 
+
+        
+
+        let num = getRndInteger(1 , 20) ;
+        let count = 3 ;
+        let timeleft = 10 ;
+        let gameEnd = false ;
+
+        console.log(num) ;
+
+        document.getElementById('timer').innerText = `Time left : ${timeleft}s` ;
+
+        let countdown = setInterval(() => {
+
+        if(timeleft > 0){
+                timeleft--;
+                document.getElementById('timer').innerText = `Time left : ${timeleft}s` ;
+        }     
+
+        if (timeleft === 0) {
+            clearInterval(countdown);
+            document.getElementById('choosen-card').innerText = "⏰ Time Over! Game Over!";
+            for (let j = 0; j < cards.length; j++) {
+                cards[j].style.pointerEvents = "none";
+            }
+        }
+        }, 1000);
+ 
+
+    
+        
+        for(let i = 0 ; i < cards.length ; i++){
+            
+            
+            cards[i].addEventListener('click',function(){
+
+                cards[i].style.backgroundColor = 'whitesmoke' ;
+                cards[i].innerText = i+1 ;
+ 
+                if ( num == i+1 ) {
+
+                    document.getElementById('choosen-card').innerText = "Congrats" ;
+                    clearInterval(countdown);
+                    
+                    // gameEnd = true ;
+                    
+                    for (let j = 0; j < cards.length; j++) {
+                    cards[j].style.pointerEvents = "none";
+                }
+
+
+
+                }
+                else{
+                    document.getElementById('choosen-card').innerText = "Wrong!! Try again please" ;
+                }
+                
+                
+                count-- ;
+
+                if(count === 0 && num == i+1){
+                     
+                     
+                    document.getElementById('choosen-card').innerText = 'Congrats !!'
+                    clearInterval(countdown) ;
+                    
+                    // gameEnd = true ;
+                    
+                    for (let j = 0; j < cards.length; j++) {
+
+                    cards[j].style.pointerEvents = "none";
+                    }
+                }
+                if( count === 0 && num!= i+1) {
+
+                    document.getElementById('choosen-card').innerText = 'Game Over !!'
+                    clearInterval(countdown) ; 
+                    
+                    for (let j = 0; j < cards.length; j++) {
+
+                    cards[j].style.pointerEvents = "none";
+                    }
+
+                }
+
+                
+
+
+
+            }) 
+
+             
+        }
+                   
+
+    
+    </script>
+
+</body>
+
+</html>
